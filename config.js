@@ -10,8 +10,8 @@ window.STORE = {
   currency: "USD",
   symbol: "$",
 
-  // --- Payments (add later) ---
-  paypalClientId: "AUhStUGCZbrS-Ufm_iC7yLf4K5M3AYiW-JcYR8IH1dBYT7LG_lfSscp3i0g1xvJ7tffj0SlVrfr9ZYnb",        // paste your PayPal Client ID (developer.paypal.com > Apps & Credentials)
+  // --- Payments ---
+  paypalClientId: "AUhStUGCZbrS-Ufm_iC7yLf4K5M3AYiW-JcYR8IH1dBYT7LG_lfSscp3i0g1xvJ7tffj0SlVrfr9ZYnb",
   payoneerCheckoutUrl: "",   // optional: a Payoneer payment-request/checkout link; button appears when set
 
   // --- Customer data (orders) ---
@@ -22,11 +22,16 @@ window.STORE = {
 
   categories: ["Templates", "Automation", "Trading Tools", "Software"],
 
+  // IMAGES: put files in the "images" folder next to index.html.
+  // First image in each list = the thumbnail on product cards. Extra images = gallery.
+  // File names are case-sensitive on Netlify: keep them lowercase and match exactly.
   products: [
     {
       id: "finance-suite", title: "Small Business Finance Suite", category: "Templates",
       tagline: "Excel workbook: invoices, expenses, profit & cash-flow in one place.",
-      price: 19, compareAt: 39, images: ["images/finance-1.jpeg"], /* e.g. ["images/finance-1.jpg","images/finance-2.jpg"] — leave empty for auto placeholders */ requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "Best seller", format: "Excel (.xlsx)",
+      price: 19, compareAt: 39,
+      images: ["images/finance-1.jpeg"],
+      requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "Best seller", format: "Excel (.xlsx)",
       description: "A complete finance workbook for small shops and freelancers. Track sales, expenses, invoices and profit with auto-calculating dashboards. No accounting background needed.",
       includes: ["Invoice generator", "Expense & sales tracker", "Monthly profit dashboard", "Cash-flow forecast", "Setup guide (PDF)"],
       reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
@@ -38,7 +43,9 @@ window.STORE = {
     {
       id: "n8n-pack", title: "n8n Content Automation Pack", category: "Automation",
       tagline: "Import-ready n8n workflows for automated content pipelines.",
-      price: 29, compareAt: 59, emoji: "⚙️", images: [], requirements: "n8n (cloud or self-hosted) and your own API keys.", color: "#3B2F8F", badge: "New", format: "n8n JSON + guide",
+      price: 29, compareAt: 59,
+      images: ["images/n8n-1.jpeg"],
+      requirements: "n8n (cloud or self-hosted) and your own API keys.", color: "#3B2F8F", badge: "New", format: "n8n JSON + guide",
       description: "Battle-tested n8n workflows for script generation, voiceover, video assembly and scheduled publishing. Import, add your keys, run.",
       includes: ["5 importable workflows", "Credentials checklist", "Video walkthrough", "Free updates"],
       reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
@@ -49,7 +56,9 @@ window.STORE = {
     {
       id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
       tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
-      price: 39, compareAt: 79, emoji: "📈", images: [], requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
       description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
       includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
       downloadUrl: "#replace-with-your-file-link"
@@ -57,7 +66,9 @@ window.STORE = {
     {
       id: "viralforge", title: "ViralForge AI (Deployable)", category: "Software",
       tagline: "Turn long videos into short vertical clips — self-host it.",
-      price: 49, compareAt: 99, emoji: "🎬", images: [], requirements: "Node.js or Python hosting of your choice.", color: "#0E7490", badge: "Source code", format: "ZIP (source)",
+      price: 49, compareAt: 99,
+      images: ["images/viralforge-1.jpeg"],
+      requirements: "Node.js or Python hosting of your choice.", color: "#0E7490", badge: "Source code", format: "ZIP (source)",
       description: "A deployable video-repurposing app. Host it yourself and build your own clipping service or use it for your channels.",
       includes: ["Full source code", "Deployment guide", "Environment template"],
       downloadUrl: "#replace-with-your-file-link"
