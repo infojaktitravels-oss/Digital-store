@@ -11,7 +11,7 @@ window.STORE = {
   symbol: "$",
 
   // --- Payments (add later) ---
-  paypalClientId: "",        // paste your PayPal Client ID (developer.paypal.com > Apps & Credentials)
+  paypalClientId: "AUhStUGCZbrS-Ufm_iC7yLf4K5M3AYiW-JcYR8IH1dBYT7LG_lfSscp3i0g1xvJ7tffj0SlVrfr9ZYnb",        // paste your PayPal Client ID (developer.paypal.com > Apps & Credentials)
   payoneerCheckoutUrl: "",   // optional: a Payoneer payment-request/checkout link; button appears when set
 
   // --- Customer data (orders) ---
