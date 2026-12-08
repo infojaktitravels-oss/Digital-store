@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Refund Policy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600&display=swap">
+<style>body{margin:0;background:#FAF7F2;color:#14110F;font:16px/1.7 Inter,system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font:800 40px Fraunces,Georgia,serif;margin:10px 0 4px}h2{font:800 22px Fraunces,Georgia,serif;margin:30px 0 6px}p,li{color:#4a443d}a{color:#0F5B4A}.d{color:#6B645C;font-size:14px}</style></head>
+<body><main><a href="index.html">← Back to store</a><h1>Refund Policy</h1><p class="d">Last updated: <span id="up"></span></p><p>We want you to be happy with your purchase from <span data-s="name"></span>.</p>
+<h2>Digital goods</h2><p>Because digital files can't be returned, we generally do not offer refunds once files are downloaded.</p>
+<h2>When we will fix or refund</h2><ul><li>The file is corrupted, missing or won't open.</li><li>The product is materially different from its description.</li><li>You were charged twice for the same order.</li></ul>
+<h2>How to ask</h2><p>Email <a data-m></a> within 7 days of purchase with your order ID and a short description. We will fix the problem or refund you, usually within 2 business days.</p>
+<h2>Refund method</h2><p>Approved refunds go back to your original PayPal payment.</p>
+<p class="d">This is a general template, not legal advice.</p></main>
+<script src="config.js"></script><script>const S=window.STORE;document.querySelectorAll('[data-s]').forEach(e=>e.textContent=S[e.dataset.s]);document.getElementById('up').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});document.querySelectorAll('[data-m]').forEach(e=>{e.href='mailto:'+S.email;e.textContent=S.email})</script></body></html>

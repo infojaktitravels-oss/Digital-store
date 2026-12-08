@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Privacy Policy</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600&display=swap">
+<style>body{margin:0;background:#FAF7F2;color:#14110F;font:16px/1.7 Inter,system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+h1{font:800 40px Fraunces,Georgia,serif;margin:10px 0 4px}h2{font:800 22px Fraunces,Georgia,serif;margin:30px 0 6px}p,li{color:#4a443d}a{color:#0F5B4A}.d{color:#6B645C;font-size:14px}</style></head>
+<body><main><a href="index.html">← Back to store</a><h1>Privacy Policy</h1><p class="d">Last updated: <span id="up"></span></p><p><span data-s="legalName"></span> ("we") operates the <span data-s="name"></span> store. This page explains what personal data we collect and why.</p>
+<h2>What we collect</h2><ul><li>Order details: your name, email, PayPal payer email, items purchased, total and date.</li><li>Messages you send us and reviews you submit.</li><li>Basic data stored in your browser (your cart and the name/email you typed) so checkout is faster.</li></ul>
+<h2>How we use it</h2><p>To process and deliver your order, provide support, prevent fraud and meet legal or tax obligations. We do not sell your data.</p>
+<h2>Payments</h2><p>Payments are handled by PayPal. We never see or store your card details. PayPal's own privacy policy applies to data you give them.</p>
+<h2>Service providers</h2><p>We use hosting and form-handling providers (for example Netlify or GitHub) and, if enabled, Google Sheets to store order records.</p>
+<h2>Your rights</h2><p>You can ask to access, correct or delete your data at any time by emailing <a data-m></a>. You can clear browser-stored data by clearing your site data.</p>
+<h2>Contact</h2><p><a data-m></a></p>
+<p class="d">This is a general template, not legal advice. Have it reviewed for your country before relying on it.</p></main>
+<script src="config.js"></script><script>const S=window.STORE;document.querySelectorAll('[data-s]').forEach(e=>e.textContent=S[e.dataset.s]);document.getElementById('up').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});document.querySelectorAll('[data-m]').forEach(e=>{e.href='mailto:'+S.email;e.textContent=S.email})</script></body></html>
