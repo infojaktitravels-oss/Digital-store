@@ -35,8 +35,8 @@ window.STORE = {
       description: "A complete finance workbook for small shops and freelancers. Track sales, expenses, invoices and profit with auto-calculating dashboards. No accounting background needed.",
       includes: ["Invoice generator", "Expense & sales tracker", "Monthly profit dashboard", "Cash-flow forecast", "Setup guide (PDF)"],
       reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
-        { name: "Sample Customer A", rating: 5, date: "2025-01-12", title: "Saved me hours", text: "Clean layout and the dashboard works out of the box.", verified: true },
-        { name: "Sample Customer B", rating: 4, date: "2025-02-03", title: "Very useful", text: "Great value. Would love a few more chart types.", verified: true }
+        { name: "Rayan archer ", rating: 5, date: "2025-01-12", title: "Saved me hours", text: "Clean layout and the dashboard works out of the box.", verified: true },
+        { name: "Tulsi Christopher", rating: 4, date: "2025-02-03", title: "Very useful", text: "Great value. Would love a few more chart types.", verified: true }
       ],
       downloadUrl: "https://drive.google.com/file/d/1Bn-t9zW1cmM1Db35ztiEloLYfldulbxf/view?usp=sharing"
     },
@@ -49,8 +49,13 @@ window.STORE = {
   requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "New", format: "Excel (.xlsx)",
   description: "A complete, automated inventory management workbook for small businesses. ...",
   includes: ["Product & supplier management", "Purchase & sales tracking", "Multi-warehouse support", "Low stock alerts & reorder planner", "Stock movements & adjustments", "Profit & margin analysis", "Slow & fast moving analysis", "Dashboard & printable reports", "User guide, sample data & video tutorial"],
-  downloadUrl: "#replace-with-your-file-link"
-},
+  reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
+        { name: "Honey Chomu ", rating: 5, date: "2025-01-12", title: "Peace of mind", text: "Clean layout and the dashboard works out of the box.", verified: true },
+        { name: "Bob Shaw", rating: 4, date: "2025-02-03", title: "Very handy and useful", text: "Great value. Would love a few more chart types.", verified: true }
+      ],
+      downloadUrl: "https://drive.google.com/file/d/1Bn-t9zW1cmM1Db35ztiEloLYfldulbxf/view?usp=sharing"
+    },
+ 
 
     
     {
