@@ -33,7 +33,7 @@ window.STORE = {
         { name: "Sample Customer A", rating: 5, date: "2025-01-12", title: "Saved me hours", text: "Clean layout and the dashboard works out of the box.", verified: true },
         { name: "Sample Customer B", rating: 4, date: "2025-02-03", title: "Very useful", text: "Great value. Would love a few more chart types.", verified: true }
       ],
-      downloadUrl: "#replace-with-your-file-link"
+      downloadUrl: "https://drive.google.com/file/d/1Bn-t9zW1cmM1Db35ztiEloLYfldulbxf/view?usp=sharing"
     },
     {
       id: "n8n-pack", title: "n8n Content Automation Pack", category: "Automation",
