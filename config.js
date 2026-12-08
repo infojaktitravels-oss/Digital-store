@@ -26,7 +26,7 @@ window.STORE = {
     {
       id: "finance-suite", title: "Small Business Finance Suite", category: "Templates",
       tagline: "Excel workbook: invoices, expenses, profit & cash-flow in one place.",
-      price: 19, compareAt: 39, emoji: "📊", images: [], /* e.g. ["images/finance-1.jpg","images/finance-2.jpg"] — leave empty for auto placeholders */ requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "Best seller", format: "Excel (.xlsx)",
+      price: 19, compareAt: 39, emoji: "📊", images: [finance-1.jpg], /* e.g. ["images/finance-1.jpg","images/finance-2.jpg"] — leave empty for auto placeholders */ requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "Best seller", format: "Excel (.xlsx)",
       description: "A complete finance workbook for small shops and freelancers. Track sales, expenses, invoices and profit with auto-calculating dashboards. No accounting background needed.",
       includes: ["Invoice generator", "Expense & sales tracker", "Monthly profit dashboard", "Cash-flow forecast", "Setup guide (PDF)"],
       reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
