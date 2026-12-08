@@ -40,6 +40,19 @@ window.STORE = {
       ],
       downloadUrl: "https://drive.google.com/file/d/1Bn-t9zW1cmM1Db35ztiEloLYfldulbxf/view?usp=sharing"
     },
+
+    {
+  id: "inventory-system", title: "Inventory Control System", category: "Templates",
+  tagline: "Excel inventory system: stock, sales, purchases, alerts & profit in one dashboard.",
+  price: 25, compareAt: 49,
+  images: ["images/inventory-1.jpeg"],
+  requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "New", format: "Excel (.xlsx)",
+  description: "A complete, automated inventory management workbook for small businesses. ...",
+  includes: ["Product & supplier management", "Purchase & sales tracking", "Multi-warehouse support", "Low stock alerts & reorder planner", "Stock movements & adjustments", "Profit & margin analysis", "Slow & fast moving analysis", "Dashboard & printable reports", "User guide, sample data & video tutorial"],
+  downloadUrl: "#replace-with-your-file-link"
+},
+
+    
     {
       id: "n8n-pack", title: "n8n Content Automation Pack", category: "Automation",
       tagline: "Import-ready n8n workflows for automated content pipelines.",
