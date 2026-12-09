@@ -91,11 +91,20 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 @media(max-width:640px){nav a:not(.btn){display:none}.hero{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 #ann{background:#B91C1C;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 0}
-#ann .track{display:inline-flex;color:inherit;text-decoration:none;animation:mq 80s linear infinite}
+#ann .track{display:inline-flex;color:inherit;text-decoration:none;animation:mq 40s linear infinite}
 #ann:hover .track{animation-play-state:paused}
 #ann span{padding:0 48px}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#ann .track{animation:none}}
+.gal .main{position:relative;cursor:zoom-in}.gal .main img{transition:transform .2s}
+@media(hover:hover){.gal .main:hover img{transform:scale(1.9)}}
+.zhint{position:absolute;right:10px;bottom:10px;background:rgba(20,17,15,.75);color:#fff;font-size:12px;font-weight:600;padding:5px 11px;border-radius:99px;pointer-events:none}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(10,8,6,.94);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.stage{overflow:hidden;border-radius:12px;line-height:0;cursor:zoom-in;touch-action:none}.stage img{max-width:92vw;max-height:78vh;display:block;user-select:none;-webkit-user-drag:none;transition:transform .2s}
+#lb.z .stage{cursor:zoom-out}#lb.z .stage img{transform:scale(2.5)}
+#lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:28px;line-height:1}
+#lb button:hover{background:rgba(255,255,255,.28)}#lb .lx{top:16px;right:16px}#lb .pv{left:14px;top:50%}#lb .nx{right:14px;top:50%}
+#lb .cnt,#lb .hint{position:absolute;color:#fff;font-size:13px;opacity:.85}#lb .cnt{top:24px;left:20px}#lb .hint{bottom:22px}
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
@@ -206,7 +215,7 @@ function showProduct(id){
   $('#detail').innerHTML=`
   <nav class="crumbs" aria-label="Breadcrumb" style="display:block"><a href="#">Home</a> / <a href="#products">${esc(p.category)}</a> / ${esc(p.title)}</nav>
   <div class="pp">
-    <div class="gal"><div class="main"><img id="mainImg" src="${im[0]}" alt="${esc(p.title)}"></div>
+    <div class="gal"><div class="main" id="mainBox" title="Click to enlarge"><img id="mainImg" src="${im[0]}" alt="${esc(p.title)}"><span class="zhint">🔍 Click to enlarge</span></div>
       <div class="thumbs">${im.map((u,i)=>`<button data-i="${i}" aria-label="Image ${i+1}" aria-current="${i===0}"><img src="${u}" alt=""></button>`).join('')}</div></div>
     <div class="info">
       ${p.badge?'<span class="meta" style="background:var(--hi);border-color:var(--hi);font-weight:700">'+esc(p.badge)+'</span>':''}<span class="meta">${esc(p.category)}</span><span class="meta">${esc(p.format)}</span>
@@ -232,7 +241,9 @@ function showProduct(id){
         <button class="btn" type="submit">Submit review</button><small style="color:var(--mute)">Reviews are checked before they appear.</small></form></div></div></section>
   <section><h2>You may also like</h2><p class="sub">Handpicked from the store.</p><div class="grid" id="relGrid">${rel.map(cardHtml).join('')}</div></section>`;
   const d=$('#detail');bindAdd(d);
-  d.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('#mainImg').src=im[b.dataset.i];d.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
+  let cur=0;d.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;$('#mainImg').src=im[cur];d.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
+  const mb=$('#mainBox');mb.onmousemove=e=>{const r=mb.getBoundingClientRect();$('#mainImg').style.transformOrigin=((e.clientX-r.left)/r.width*100)+'% '+((e.clientY-r.top)/r.height*100)+'%'};
+  mb.onclick=()=>openLb(im,cur);
   $('#buyNow').onclick=()=>{add(id,true);openCart()};
   $('#wr').onclick=()=>{$('#rf').hidden=false;$('#rf').scrollIntoView({behavior:'smooth',block:'center'})};
   let rating=0;d.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{rating=+b.dataset.n;d.querySelectorAll('#pick button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rating))});
@@ -247,11 +258,35 @@ function showProduct(id){
   let el=$('#ld');if(!el){el=document.createElement('script');el.id='ld';el.type='application/ld+json';document.head.appendChild(el)}el.textContent=JSON.stringify(ld);
 }
 function route(){
+  lbClose();
   const m=location.hash.match(/^#\/p\/(.+)$/);
   $('#home').hidden=!!m;$('#detail').hidden=!m;
   if(m){showProduct(decodeURIComponent(m[1]));window.scrollTo(0,0)}else document.title=S.name+' | Digital Products, Templates & Tools';
 }
 addEventListener('hashchange',route);
+
+/* ---------- image lightbox + zoom ---------- */
+let lb,lbList=[],lbI=0;
+function lbShow(){const img=lb.querySelector('img');img.src=lbList[lbI];img.style.transformOrigin='50% 50%';lb.classList.remove('z');lb.querySelector('.cnt').textContent=(lbI+1)+' / '+lbList.length;lb.querySelectorAll('.pv,.nx').forEach(b=>b.hidden=lbList.length<2)}
+function lbClose(){if(lb){lb.hidden=true;document.body.style.overflow=''}}
+function openLb(list,i){
+  if(!lb){
+    lb=document.createElement('div');lb.id='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Image viewer');
+    lb.innerHTML='<button class="lx" aria-label="Close">×</button><button class="pv" aria-label="Previous image">‹</button><div class="stage"><img alt=""></div><button class="nx" aria-label="Next image">›</button><span class="cnt"></span><span class="hint">Tap the image to zoom</span>';
+    document.body.appendChild(lb);
+    const st=lb.querySelector('.stage'),img=st.querySelector('img');
+    const org=e=>{const r=st.getBoundingClientRect(),t=e.touches?e.touches[0]:e;img.style.transformOrigin=((t.clientX-r.left)/r.width*100)+'% '+((t.clientY-r.top)/r.height*100)+'%'};
+    st.onclick=e=>{if(!lb.classList.contains('z'))org(e);lb.classList.toggle('z')};
+    st.onmousemove=e=>{if(lb.classList.contains('z'))org(e)};
+    st.ontouchmove=e=>{if(lb.classList.contains('z'))org(e)};
+    lb.querySelector('.lx').onclick=lbClose;
+    lb.querySelector('.pv').onclick=()=>{lbI=(lbI-1+lbList.length)%lbList.length;lbShow()};
+    lb.querySelector('.nx').onclick=()=>{lbI=(lbI+1)%lbList.length;lbShow()};
+    lb.onclick=e=>{if(e.target===lb)lbClose()};
+    addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lbClose();if(lbList.length>1&&e.key==='ArrowLeft')lb.querySelector('.pv').click();if(lbList.length>1&&e.key==='ArrowRight')lb.querySelector('.nx').click()});
+  }
+  lbList=list;lbI=i;lbShow();lb.hidden=false;document.body.style.overflow='hidden';
+}
 
 /* ---------- cart ---------- */
 function add(id,quiet){if(!cart.includes(id)){cart.push(id);save();renderCart();if(!quiet)toast('Added to cart')}else if(!quiet)toast('Already in your cart')}
