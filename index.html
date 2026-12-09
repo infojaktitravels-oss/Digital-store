@@ -351,7 +351,10 @@ function success(orderId,payerEmail){
 if((s&&now<s)||(e&&now>e))return;
 const it='<span>'+esc(a.text)+'</span>';
 $('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();
-if(S.heroImage){const hr=$('.hero');hr.classList.add('has-bg');hr.style.backgroundImage='url("'+S.heroImage+'")'}
+(function(){const L=[].concat(S.heroImage||[]).filter(Boolean);if(!L.length)return;const hr=$('.hero');hr.classList.add('has-bg');
+const box=document.createElement('div');box.className='hbg';
+L.forEach((u,i)=>{const d=document.createElement('div');d.style.backgroundImage='url("'+u+'")';if(!i)d.className='on';box.appendChild(d)});hr.prepend(box);
+if(L.length>1){let i=0;const el=box.children;setInterval(()=>{el[i].classList.remove('on');i=(i+1)%L.length;el[i].classList.add('on')},(S.heroInterval||5)*1000)}})();
 renderChips();renderGrid();renderCart();route();
 </script>
 </body>
