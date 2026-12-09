@@ -1,7 +1,7 @@
 // ============ EDIT THIS FILE ONLY — everything on the site comes from here ============
 window.STORE = {
   name: "DigiVault",
- 
+  heroImage: "images/hero.jpeg",
   announcement: { text: "🎄 Christmas Sale! Special offers on 25th December 🎁 Grab your favourite templates before they're gone!", startDate: "2026-12-09", endDate: "2026-12-25", link: "#products" },
   tagline: "Ready-made tools, templates & systems that save you weeks of work.",
   email: "support@yourdomain.com",
