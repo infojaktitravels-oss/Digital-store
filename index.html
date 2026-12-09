@@ -105,6 +105,10 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 #lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:46px;height:46px;font-size:28px;line-height:1}
 #lb button:hover{background:rgba(255,255,255,.28)}#lb .lx{top:16px;right:16px}#lb .pv{left:14px;top:50%}#lb .nx{right:14px;top:50%}
 #lb .cnt,#lb .hint{position:absolute;color:#fff;font-size:13px;opacity:.85}#lb .cnt{top:24px;left:20px}#lb .hint{bottom:22px}
+.hero.has-bg{position:relative;isolation:isolate;margin-top:18px;padding:72px 28px 56px;border-radius:24px;overflow:hidden;background-size:cover;background-position:center;color:#fff}
+.hero.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,6,.8),rgba(10,8,6,.3))}
+.hero.has-bg p{color:#E9E4DB}
+.hero.has-bg .btn.ghost{color:#fff;border-color:#fff}
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
@@ -347,7 +351,7 @@ function success(orderId,payerEmail){
 if((s&&now<s)||(e&&now>e))return;
 const it='<span>'+esc(a.text)+'</span>';
 $('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();
-
+if(S.heroImage){const hr=$('.hero');hr.classList.add('has-bg');hr.style.backgroundImage='url("'+S.heroImage+'")'}
 renderChips();renderGrid();renderCart();route();
 </script>
 </body>
