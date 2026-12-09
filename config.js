@@ -62,7 +62,7 @@ window.STORE = {
       category: "Templates",
       tagline: "Track income, spending, savings, debt and subscriptions in one clean Excel dashboard.",
       price: 29, compareAt: 59,
-      images: ["images/budget-1.jpeg", "images/budget-2.jpeg", "images/budget-3.jpeg", "images/budget-4.jpeg", "images/budget-5.jpeg", "images/budget-6.jpeg", "images/budget-7.jpeg", "images/budget-8.jpeg", "images/budget-9.jpeg", "images/budget-10.jpeg"],
+      images: ["images/budget-1.jpeg", "images/budget-2.jpeg", "images/budget-3.jpeg", "images/budget-4.jpeg", "images/budget-5.jpeg"],
       requirements: "Microsoft Excel 2016 or newer, or Google Sheets (setup guide included).",
       color: "#3B2F8F", badge: "New", format: "Excel (.xlsx) + PDF guides",
       description: "Take control of your money in one clean dashboard. This tracker turns your income, spending, savings, debt and subscriptions into a clear monthly picture. Type your numbers into the yellow cells and everything else calculates automatically. No spreadsheet skills or finance background needed.",
