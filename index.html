@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-<div id="ann" hidden></div>  
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,12 +11,6 @@
 <meta property="og:description" content="Instant-download digital products: templates, automation packs, trading tools and software."><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-#ann{background:#B91C1C;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 0}
-#ann .track{display:inline-flex;color:inherit;text-decoration:none;animation:mq 40s linear infinite}
-#ann:hover .track{animation-play-state:paused}
-#ann span{padding:0 48px}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){#ann .track{animation:none}}
 <style>
 :root{--bg:#FAF7F2;--ink:#14110F;--mute:#6B645C;--line:#E7E0D5;--card:#fff;--brand:#0F5B4A;--hi:#C6F04A;--r:18px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -64,7 +57,7 @@ footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mute);font-si
 .crumbs{font-size:14px;color:var(--mute);padding:22px 0 8px}.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .pp{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;padding:12px 0 24px}
 .gal .main{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--line)}.gal .main img{width:100%;height:100%;object-fit:cover;display:block}
-.thumbs{display:flex;gap:10px;margin-top:12px}.thumbs button{width:84px;aspect-ratio:4/3;border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:none;opacity:.7}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.thumbs button{width:84px;aspect-ratio:4/3;border:2px solid transparent;border-radius:12px;overflow:hidden;padding:0;background:none;opacity:.7}
 .thumbs button[aria-current=true]{border-color:var(--ink);opacity:1}.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .info h1{font-size:clamp(28px,4vw,40px);margin:6px 0 10px}.info .price{font-size:30px;margin:14px 0}.info .price s{font-size:18px}
 .save{background:var(--hi);border-radius:8px;padding:3px 9px;font:700 13px Inter;margin-left:8px;vertical-align:middle}
@@ -97,8 +90,14 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 @media(max-width:820px){.pp,.rev{grid-template-columns:1fr;gap:24px}}
 @media(max-width:640px){nav a:not(.btn){display:none}.hero{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#ann{background:#B91C1C;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 0}
+#ann .track{display:inline-flex;color:inherit;text-decoration:none;animation:mq 40s linear infinite}
+#ann:hover .track{animation-play-state:paused}
+#ann span{padding:0 48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#ann .track{animation:none}}
 </style>
-  <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="glass.css">
 </head>
 <body>
 <!-- Hidden forms so Netlify can detect them (customer data + reviews) -->
@@ -106,6 +105,8 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 <form name="reviews" data-netlify="true" hidden><input name="product"><input name="name"><input name="rating"><input name="title"><textarea name="text"></textarea></form>
 
 <form name="contact" data-netlify="true" data-netlify-honeypot="bot" hidden><input name="bot"><input name="name"><input name="email"><textarea name="message"></textarea></form>
+
+<div id="ann" hidden></div>
 
 <header><div class="wrap bar">
   <a class="logo" href="#" id="logo"></a>
@@ -310,7 +311,9 @@ function success(orderId,payerEmail){
 (function(){const a=S.announcement;if(!a||!a.text)return;const now=new Date(),s=a.startDate?new Date(a.startDate+'T00:00:00'):null,e=a.endDate?new Date(a.endDate+'T23:59:59'):null;
 if((s&&now<s)||(e&&now>e))return;
 const it='<span>'+esc(a.text)+'</span>';
-$('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();renderChips();renderGrid();renderCart();route();
+$('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();
+
+renderChips();renderGrid();renderCart();route();
 </script>
 </body>
 </html>
