@@ -109,6 +109,9 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 .hero.has-bg::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,8,6,.8),rgba(10,8,6,.3))}
 .hero.has-bg p{color:#E9E4DB}
 .hero.has-bg .btn.ghost{color:#fff;border-color:#fff}
+.hbg{position:absolute;inset:0;z-index:-2}
+.hbg div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}
+.hbg div.on{opacity:1} 
 </style>
 <link rel="stylesheet" href="glass.css">
 </head>
