@@ -45,7 +45,7 @@ window.STORE = {
   id: "inventory-system", title: "Inventory Control System", category: "Templates",
   tagline: "Personal Finance Dashboard Spreadsheet | Monthly Budget & Expense Tracker for Excel and Google Sheets | Instant Download.",
   price: 25, compareAt: 49,
-  images: ["images/budget-1.jpeg"],
+  images: ["images/inventory-1.jpeg"],
   requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "New", format: "Excel (.xlsx)",
   description: "A complete, automated inventory management workbook for small businesses. .",
   includes: ["Product & supplier management", "Purchase & sales tracking", "Multi-warehouse support", "Low stock alerts & reorder planner", "Stock movements & adjustments", "Profit & margin analysis", "Slow & fast moving analysis", "Dashboard & printable reports", "User guide, sample data & video tutorial"],
@@ -56,7 +56,26 @@ window.STORE = {
       downloadUrl: "https://drive.google.com/file/d/1Bn-t9zW1cmM1Db35ztiEloLYfldulbxf/view?usp=sharing"
     },
  
-
+        {
+      id: "budget-expense-tracker",
+      title: "The Ultimate Monthly Budget & Expense Tracker",
+      category: "Templates",
+      tagline: "Track income, spending, savings, debt and subscriptions in one clean Excel dashboard.",
+      price: 29, compareAt: 59,
+      images: ["images/budget-1.jpeg"],
+      requirements: "Microsoft Excel 2016 or newer, or Google Sheets (setup guide included).",
+      color: "#3B2F8F", badge: "New", format: "Excel (.xlsx) + PDF guides",
+      description: "Take control of your money in one clean dashboard. This tracker turns your income, spending, savings, debt and subscriptions into a clear monthly picture. Type your numbers into the yellow cells and everything else calculates automatically. No spreadsheet skills or finance background needed.",
+      includes: [
+        "Excel workbook (.xlsx), blank and ready to use",
+        "Demo workbook filled with realistic example data",
+        "Quick Start Guide (PDF, 1 page)",
+        "User Instruction Guide (PDF)",
+        "Google Sheets Setup Guide (PDF)"
+      ],
+      reviews: [],
+      downloadUrl: "#replace-with-your-file-link"
+    },
     
 
     {
