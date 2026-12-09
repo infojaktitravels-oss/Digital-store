@@ -43,11 +43,11 @@ window.STORE = {
 
     {
   id: "inventory-system", title: "Inventory Control System", category: "Templates",
-  tagline: "Excel inventory system: stock, sales, purchases, alerts & profit in one dashboard.",
+  tagline: "Personal Finance Dashboard Spreadsheet | Monthly Budget & Expense Tracker for Excel and Google Sheets | Instant Download.",
   price: 25, compareAt: 49,
-  images: ["images/inventory-1.jpeg"],
+  images: ["images/budget-1.jpeg"],
   requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "New", format: "Excel (.xlsx)",
-  description: "A complete, automated inventory management workbook for small businesses. ...",
+  description: "A complete, automated inventory management workbook for small businesses. .",
   includes: ["Product & supplier management", "Purchase & sales tracking", "Multi-warehouse support", "Low stock alerts & reorder planner", "Stock movements & adjustments", "Profit & margin analysis", "Slow & fast moving analysis", "Dashboard & printable reports", "User guide, sample data & video tutorial"],
   reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
         { name: "Honey Chomu ", rating: 5, date: "2025-01-12", title: "Peace of mind", text: "Clean layout and the dashboard works out of the box.", verified: true },
@@ -59,13 +59,23 @@ window.STORE = {
 
     
     {
-      id: "n8n-pack", title: "n8n Content Automation Pack", category: "Automation",
+      id: "BUDGET & EXPENSE TRACKER", title: "THE ULTIMATE MONTHLY BUDGET & EXPENSE TRACKER
+", category: "Templates",
       tagline: "Import-ready n8n workflows for automated content pipelines.",
       price: 29, compareAt: 59,
       images: ["images/n8n-1.jpeg"],
       requirements: "n8n (cloud or self-hosted) and your own API keys.", color: "#3B2F8F", badge: "New", format: "n8n JSON + guide",
-      description: "Battle-tested n8n workflows for script generation, voiceover, video assembly and scheduled publishing. Import, add your keys, run.",
-      includes: ["5 importable workflows", "Credentials checklist", "Video walkthrough", "Free updates"],
+      description: "TAKE CONTROL OF YOUR MONEY - IN ONE CLEAN DASHBOARD
+THE ULTIMATE MONTHLY BUDGET & EXPENSE TRACKER turns your income, spending, savings, debt and subscriptions into a clear monthly picture. Type your numbers into the yellow cells - everything else calculates automatically. No spreadsheet skills or finance background needed.
+
+",
+      includes: ["WHAT YOU GET (instant digital download)
+- Excel workbook (.xlsx) - blank, ready to use
+- Sample demo workbook filled with realistic example data, so you can see how everything works
+- Quick Start Guide (PDF, 1 page)
+- User Instruction Guide (PDF)
+- Google Sheets Setup Guide (PDF)
+"],
       reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
         { name: "Sample Customer C", rating: 5, date: "2025-02-20", title: "Imported and ran in minutes", text: "Workflows were well documented.", verified: true }
       ],
