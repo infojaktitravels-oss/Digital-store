@@ -2,7 +2,7 @@
 window.STORE = {
   name: "DigiVault",
   heroImage: "images/hero.jpeg",
-  announcement: { text: "🎄 Christmas Sale! Special offers on 25th December 🎁 Grab your favourite templates before they're gone!", startDate: "2026-12-09", endDate: "2026-12-25", link: "#products" },
+  announcement: { text: "🎄 Christmas Sale! Special offers upto 51% till 25th December 🎁 Grab your favourite templates before they're gone!", startDate: "2026-12-09", endDate: "2026-12-25", link: "#products" },
   tagline: "Ready-made tools, templates & systems that save you weeks of work.",
   email: "support@yourdomain.com",
   siteUrl: "https://your-domain.com",       // your final domain (used for SEO tags)
