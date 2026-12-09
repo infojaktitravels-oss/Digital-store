@@ -34,7 +34,7 @@ window.STORE = {
       requirements: "Microsoft Excel 2016+ or Google Sheets.", color: "#0F5B4A", badge: "Best seller", format: "Excel (.xlsx)",
       description: "A complete finance workbook for small shops and freelancers. Track sales, expenses, invoices and profit with auto-calculating dashboards. No accounting background needed.",
       includes: ["Invoice generator", "Expense & sales tracker", "Monthly profit dashboard", "Cash-flow forecast", "Setup guide (PDF)"],
-      reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
+      reviews: [ // SAMPLE reviews — replace with real customer reviews before launch ],
         { name: "Rayan archer ", rating: 5, date: "2025-01-12", title: "Saved me hours", text: "Clean layout and the dashboard works out of the box.", verified: true },
         { name: "Tulsi Christopher", rating: 4, date: "2025-02-03", title: "Very useful", text: "Great value. Would love a few more chart types.", verified: true }
       ],
