@@ -58,29 +58,7 @@ window.STORE = {
  
 
     
-    {
-      id: "BUDGET & EXPENSE TRACKER", title: "THE ULTIMATE MONTHLY BUDGET & EXPENSE TRACKER
-", category: "Templates",
-      tagline: "Import-ready n8n workflows for automated content pipelines.",
-      price: 29, compareAt: 59,
-      images: ["images/n8n-1.jpeg"],
-      requirements: "n8n (cloud or self-hosted) and your own API keys.", color: "#3B2F8F", badge: "New", format: "n8n JSON + guide",
-      description: "TAKE CONTROL OF YOUR MONEY - IN ONE CLEAN DASHBOARD
-THE ULTIMATE MONTHLY BUDGET & EXPENSE TRACKER turns your income, spending, savings, debt and subscriptions into a clear monthly picture. Type your numbers into the yellow cells - everything else calculates automatically. No spreadsheet skills or finance background needed.
 
-",
-      includes: ["WHAT YOU GET (instant digital download)
-- Excel workbook (.xlsx) - blank, ready to use
-- Sample demo workbook filled with realistic example data, so you can see how everything works
-- Quick Start Guide (PDF, 1 page)
-- User Instruction Guide (PDF)
-- Google Sheets Setup Guide (PDF)
-"],
-      reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
-        { name: "Sample Customer C", rating: 5, date: "2025-02-20", title: "Imported and ran in minutes", text: "Workflows were well documented.", verified: true }
-      ],
-      downloadUrl: "#replace-with-your-file-link"
-    },
     {
       id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
       tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
