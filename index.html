@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<div id="ann" hidden></div>  
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +12,12 @@
 <meta property="og:description" content="Instant-download digital products: templates, automation packs, trading tools and software."><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+#ann{background:#B91C1C;color:#fff;overflow:hidden;white-space:nowrap;font-weight:600;font-size:14px;padding:9px 0}
+#ann .track{display:inline-flex;color:inherit;text-decoration:none;animation:mq 40s linear infinite}
+#ann:hover .track{animation-play-state:paused}
+#ann span{padding:0 48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#ann .track{animation:none}}
 <style>
 :root{--bg:#FAF7F2;--ink:#14110F;--mute:#6B645C;--line:#E7E0D5;--card:#fff;--brand:#0F5B4A;--hi:#C6F04A;--r:18px}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
@@ -300,7 +307,10 @@ function success(orderId,payerEmail){
   d.showModal();
 }
 
-renderChips();renderGrid();renderCart();route();
+(function(){const a=S.announcement;if(!a||!a.text)return;const now=new Date(),s=a.startDate?new Date(a.startDate+'T00:00:00'):null,e=a.endDate?new Date(a.endDate+'T23:59:59'):null;
+if((s&&now<s)||(e&&now>e))return;
+const it='<span>'+esc(a.text)+'</span>';
+$('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();renderChips();renderGrid();renderCart();route();
 </script>
 </body>
 </html>
