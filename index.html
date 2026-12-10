@@ -111,9 +111,19 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 .hero.has-bg .btn.ghost{color:#fff;border-color:#fff}
 .hbg{position:absolute;inset:0;z-index:-2}
 .hbg div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1s}
-.hbg div.on{opacity:1} 
+.hbg div.on{opacity:1}
 </style>
 <link rel="stylesheet" href="glass.css">
+<style>
+/* layout + hero fixes (placed after glass.css on purpose) */
+.wrap{max-width:1360px!important;padding-left:clamp(16px,3.2vw,44px)!important;padding-right:clamp(16px,3.2vw,44px)!important}
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.hero.has-bg{margin-bottom:22px}
+.hero.has-bg::before{background:linear-gradient(90deg,rgba(10,8,6,.92) 0%,rgba(10,8,6,.7) 55%,rgba(10,8,6,.35) 100%)}
+.hero.has-bg h1,.hero.has-bg p{text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.hero.has-bg p{max-width:40ch}
+.hero.has-bg .btn.ghost{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid #fff!important}
+</style>
 </head>
 <body>
 <!-- Hidden forms so Netlify can detect them (customer data + reviews) -->
@@ -132,7 +142,7 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 
 <main class="wrap">
   <div id="home">
-    <div class="hero"><h1>Skip the build. <mark>Ship</mark> today.</h1><p id="tag"></p>
+    <div class="hero"><h1 id="heroH">Skip the build. <mark>Ship</mark> today.</h1><p id="tag"></p>
     <div class="cta"><a class="btn alt" href="#products">Browse products</a><a class="btn ghost" href="#how">How it works</a></div></div>
     <div class="trust"><span>⚡ Instant download</span><span>🔒 Secure PayPal checkout</span><span>♻️ Free updates</span><span>💬 Real human support</span></div>
     <section id="products"><h2>All products</h2><p class="sub">One-time payment. Yours to keep.</p>
@@ -193,10 +203,11 @@ const priceHtml=p=>`<span class="price">${money(p.price)}${p.compareAt?'<s>'+mon
 document.title=S.name+' | Digital Products, Templates & Tools';
 $('#logo').innerHTML=esc(S.name.slice(0,-5))+'<b>'+esc(S.name.slice(-5))+'</b>';
 $('#tag').textContent=S.tagline;
+if(S.heroTitle){let t=esc(S.heroTitle);if(S.heroMark)t=t.replace(esc(S.heroMark),'<mark>'+esc(S.heroMark)+'</mark>');$('#heroH').innerHTML=t}
 $('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(S.legalName||S.name)+' · <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a> · Digital goods only. Payments processed by PayPal.';
 $('#aboutTxt').textContent=S.about||'';$('#contactTxt').innerHTML='Questions before or after buying? Email <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>. We reply '+esc(S.responseTime||'soon')+'.';
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'contact',bot:f.get('bot')||'',name:f.get('name'),email:f.get('email'),message:f.get('message')})})}catch(err){}
+  if(!f.get('bot'))await record('contact',{name:f.get('name'),email:f.get('email'),message:f.get('message')});
   e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Message sent. If it is urgent, email '+esc(S.email)+'.</p>'};
 $('#faqList').innerHTML=S.faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="in">'+esc(a)+'</div></details>').join('');
 function renderChips(){
@@ -255,8 +266,8 @@ function showProduct(id){
   $('#wr').onclick=()=>{$('#rf').hidden=false;$('#rf').scrollIntoView({behavior:'smooth',block:'center'})};
   let rating=0;d.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{rating=+b.dataset.n;d.querySelectorAll('#pick button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rating))});
   $('#rf').onsubmit=async e=>{e.preventDefault();if(!rating)return toast('Please choose a star rating.');
-    const f=new FormData(e.target);const body=new URLSearchParams({'form-name':'reviews',product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
-    try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})}catch(err){}
+    const f=new FormData(e.target);
+    await record('review',{product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
     e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Your review was received and will appear after approval.</p>'};
   document.title=p.title+' | '+S.name;
   const ld={'@context':'https://schema.org','@type':'Product',name:p.title,description:p.description,image:im.filter(u=>!u.startsWith('data:')),category:p.category,
@@ -334,13 +345,16 @@ function loadPayPal(cb){
   const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(S.paypalClientId)+'&currency='+S.currency;
   s.onload=()=>{sdkLoading=false;renderPay()};s.onerror=()=>{sdkLoading=false;toast('Could not load PayPal.')};document.head.appendChild(s);
 }
-async function recordOrder(o){
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'orders',...o})})}catch(e){}
+const FORMS={order:'orders',review:'reviews',contact:'contact'};
+async function record(type,data){
+  const o={type,date:new Date().toISOString(),...data};
+  const {type:_t,...netlify}=o;
+  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':FORMS[type],...netlify})})}catch(e){}
   if(S.orderWebhookUrl)try{await fetch(S.orderWebhookUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
 }
 function success(orderId,payerEmail){
   const bought=cart.map(byId);
-  recordOrder({orderId,name:cust.name.trim(),email:cust.email.trim(),payerEmail:payerEmail||'',items:bought.map(p=>p.title).join(' | '),total:total().toFixed(2),date:new Date().toISOString()});
+  record('order',{orderId,name:cust.name.trim(),email:cust.email.trim(),payerEmail:payerEmail||'',items:bought.map(p=>p.title).join(' | '),total:total().toFixed(2),});
   cart=[];save();renderCart();closeCart();
   const d=$('#ok');
   d.innerHTML=`<div class="dlg"><h2>🎉 Thank you${cust.name?', '+esc(cust.name.split(' ')[0]):''}!</h2><p class="sub" style="margin-top:8px">Order <b>${esc(orderId)}</b> is confirmed. Download your files below and keep these links safe.</p>
@@ -354,6 +368,7 @@ function success(orderId,payerEmail){
 if((s&&now<s)||(e&&now>e))return;
 const it='<span>'+esc(a.text)+'</span>';
 $('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.repeat(6)+it.repeat(6)+'</a>';$('#ann').hidden=false})();
+
 (function(){const L=[].concat(S.heroImage||[]).filter(Boolean);if(!L.length)return;const hr=$('.hero');hr.classList.add('has-bg');
 const box=document.createElement('div');box.className='hbg';
 L.forEach((u,i)=>{const d=document.createElement('div');d.style.backgroundImage='url("'+u+'")';if(!i)d.className='on';box.appendChild(d)});hr.prepend(box);
