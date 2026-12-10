@@ -1,6 +1,8 @@
 // ============ EDIT THIS FILE ONLY — everything on the site comes from here ============
 window.STORE = {
   name: "DigiVault",
+  heroTitle: "Templates that save you weeks of work",
+  heroMark: "weeks of work",
   heroImage: ["images/hero.jpeg","images/hero-1.jpeg"],
   heroInterval: 5,
   announcement: { text: "🎄 Christmas Sale! Special offers upto 51% till 25th December 🎁 Grab your favourite templates before they're gone!", startDate: "2026-12-09", endDate: "2026-12-25", link: "#products" },
