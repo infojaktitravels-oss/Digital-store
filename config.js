@@ -20,7 +20,7 @@ window.STORE = {
   // --- Customer data (orders) ---
   // On Netlify, every order is saved automatically in Netlify > Forms > "orders" (free: 100/month).
   // Optional: also send each order to a Google Sheet via an Apps Script web-app URL (see README).
-  orderWebhookUrl: "",
+  orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwDN2GwmMc3b0OlH5rAFBs12GuN5IakVbki1JvxIItx2-UAsn3I8i4t0uFyF_i03o98/exec",
   refundText: "Digital products can't be returned, but if a file is broken or not as described, email us within 7 days and we'll fix it or refund you.",
 
   categories: ["Templates", "Automation", "Trading Tools", "Software"],
