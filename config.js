@@ -78,7 +78,7 @@ window.STORE = {
         "User Instruction Guide (PDF)",
         "Google Sheets Setup Guide (PDF)"
       ],
-      reviews: [],
+      reviews: [name: "Shadab farooqui", rating: 5, date: "2026-10-12", title: "its wonderfull", text: "Awesome , time saving i am fully satisfied .", verified: true],
       downloadUrl: "#replace-with-your-file-link"
     },
     
