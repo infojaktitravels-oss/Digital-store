@@ -82,6 +82,8 @@ window.STORE = {
         { name: "Brian gothem ", rating:5.6, date: "2026-10-12", title: "Amazing ", text: "It is really solved my problem .", verified: true },
         { name: "Aliana", rating: 4.3, date: "2026-09-03", title: "Worth it", text: "No regret on my purchase.", verified: true }
       ],
+
+        },   
     
 
     {
