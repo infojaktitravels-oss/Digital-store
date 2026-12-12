@@ -25,7 +25,7 @@ window.STORE = {
   orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwDN2GwmMc3b0OlH5rAFBs12GuN5IakVbki1JvxIItx2-UAsn3I8i4t0uFyF_i03o98/exec",
   refundText: "Digital products can't be returned, but if a file is broken or not as described, email us within 7 days and we'll fix it or refund you.",
 
-  categories: ["Templates", "Automation", "Trading Tools", "Software"],
+  categories: ["Templates", "", "", ""],
 
   // IMAGES: put files in the "images" folder next to index.html.
   // First image in each list = the thumbnail on product cards. Extra images = gallery.
