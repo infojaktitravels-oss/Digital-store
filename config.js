@@ -78,9 +78,10 @@ window.STORE = {
         "User Instruction Guide (PDF)",
         "Google Sheets Setup Guide (PDF)"
       ],
-      reviews: [name: "Shadab farooqui", rating: 5, date: "2026-10-12", title: "its wonderfull", text: "Awesome , time saving i am fully satisfied .", verified: true],
-      downloadUrl: "#replace-with-your-file-link"
-    },
+      reviews: [ // SAMPLE reviews — replace with real customer reviews before launch
+        { name: "Brian gothem ", rating:5.6, date: "2026-10-12", title: "Amazing ", text: "It is really solved my problem .", verified: true },
+        { name: "Aliana", rating: 4.3, date: "2026-09-03", title: "Worth it", text: "No regret on my purchase.", verified: true }
+      ],
     
 
     {
