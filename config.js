@@ -96,6 +96,108 @@ window.STORE = {
       includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
       downloadUrl: "#replace-with-your-file-link"
     },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+        {
+      id: "liquidity-indicator", title: "Liquidity Hunter Pro Indicator", category: "Trading Tools",
+      tagline: "TradingView Pine v6 indicator for liquidity sweeps on 5m charts.",
+      price: 39, compareAt: 79,
+      images: ["images/liquidity-1.jpeg"],
+      requirements: "A free or paid TradingView account.", color: "#9A3412", badge: "", format: "Pine Script v6",
+      description: "Marks equal highs/lows, sweeps and reaction zones with clean alerts. Educational tool; not financial advice.",
+      includes: ["Pine Script source", "Alert setup guide", "Settings cheat-sheet"],
+      downloadUrl: "#replace-with-your-file-link"
+    },
+    
     {
       id: "viralforge", title: "ViralForge AI (Deployable)", category: "Software",
       tagline: "Turn long videos into short vertical clips — self-host it.",
