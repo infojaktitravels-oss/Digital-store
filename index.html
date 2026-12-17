@@ -220,8 +220,8 @@ function renderChips(){
   $('#chips').innerHTML=['All',...S.categories].map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
   $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderChips();renderGrid()});
 }
-function cardHtml(p){const o=pctOff(p);return `<article class="card"><a class="thumb" href="#/p/${p.id}" aria-label="${esc(p.title)}"><img src="${imgs(p)[0]}" alt="${esc(p.title)}" loading="lazy">${p.badge?'<span class="badge">'+esc(p.badge)+'</span>':''}${o?'<span class="off">-'+o+'%</span>':''}</a>
-  <div class="body"><span class="cat">${esc(p.category)}</span><h3><a href="#/p/${p.id}">${esc(p.title)}</a></h3>${rateLine(p)}<p>${esc(p.tagline)}</p>
+function cardHtml(p){const o=pctOff(p);return `<article class="card"><a class="thumb" href="#p-${p.id}" aria-label="${esc(p.title)}"><img src="${imgs(p)[0]}" alt="${esc(p.title)}" loading="lazy">${p.badge?'<span class="badge">'+esc(p.badge)+'</span>':''}${o?'<span class="off">-'+o+'%</span>':''}</a>
+  <div class="body"><span class="cat">${esc(p.category)}</span><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3>${rateLine(p)}<p>${esc(p.tagline)}</p>
   <div class="row">${priceHtml(p)}<button class="btn sm" data-a="${p.id}">Add</button></div></div></article>`}
 function bindAdd(root){root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a))}
 function renderGrid(){
@@ -285,16 +285,16 @@ function showProduct(id){
 }
 function route(){
   lbClose();
-  const m=location.hash.match(/^#\/p\/(.+)$/);
+  const m=location.hash.match(/^#(?:p-|\/p\/)(.+)$/);
   $('#home').hidden=!!m;$('#detail').hidden=!m;
   if(m){showProduct(decodeURIComponent(m[1]));window.scrollTo(0,0)}else document.title=S.name+' | Digital Products, Templates & Tools';
 }
 addEventListener('hashchange',route);
-/* Route-style hashes like "#/p/id" aren't valid CSS selectors, so handle them here
-   before any generic in-page-anchor scroll script tries querySelector() on them. */
+/* Product links use "#p-<id>" (a valid CSS selector) because generic in-page-anchor
+   scripts call querySelector(href) and throw on "#/p/<id>". Old "#/p/" links still route. */
 addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(!a)return;
+  const a=e.target.closest&&e.target.closest('a[href^="#p-"],a[href^="#/"]');if(!a)return;
   e.preventDefault();e.stopImmediatePropagation();
   const h=a.getAttribute('href');if(location.hash===h)route();else location.hash=h;
 },true);

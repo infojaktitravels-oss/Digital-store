@@ -72,4 +72,4 @@ Deploy > Manage deployments > edit > New version (keeps the same URL), Execute a
 - Add a short demo video or screenshots in each product's gallery.
 
 ## Known limitation
-Product pages use `/#/p/<id>` links, which Google does not index separately. The home page and legal pages are indexable. If you later want each product to rank in search, we can generate real `/p/<id>.html` pages.
+Product pages use `/#p-<id>` links (older `/#/p/<id>` links still work), which Google does not index separately. The home page and legal pages are indexable. If you later want each product to rank in search, we can generate real `/p/<id>.html` pages.
