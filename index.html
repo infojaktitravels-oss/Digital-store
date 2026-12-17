@@ -123,15 +123,19 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 .hero.has-bg h1,.hero.has-bg p{text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .hero.has-bg p{max-width:40ch}
 .hero.has-bg .btn.ghost{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid #fff!important}
+#wa{position:fixed;right:20px;bottom:20px;z-index:25;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 10px;border-radius:99px;background:#25D366;color:#fff;font-weight:600;font-size:14px;line-height:1.2;text-decoration:none;box-shadow:0 10px 28px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s;animation:waIn .5s .8s both}
+#wa:hover,#wa:focus-visible{transform:translateY(-3px) scale(1.04);box-shadow:0 14px 34px rgba(37,211,102,.55)}
+#wa:focus-visible{outline:3px solid #14110F;outline-offset:3px}
+#wa .ic{position:relative;display:flex;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center}
+#wa .ic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;animation:waPing 2.4s 2s infinite}
+#wa svg{width:22px;height:22px;fill:#fff}
+@keyframes waIn{from{opacity:0;transform:translateY(30px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes waPing{0%{opacity:.7;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.6)}}
+@media (max-width:600px){#wa{padding:10px}#wa .lbl{display:none}}
+@media (prefers-reduced-motion:reduce){#wa,#wa .ic::after{animation:none}}
 </style>
 </head>
 <body>
-<!-- Hidden forms so Netlify can detect them (customer data + reviews) -->
-<form name="orders" data-netlify="true" hidden><input name="orderId"><input name="name"><input name="email"><input name="payerEmail"><input name="items"><input name="total"><input name="date"></form>
-<form name="reviews" data-netlify="true" hidden><input name="product"><input name="name"><input name="rating"><input name="title"><textarea name="text"></textarea></form>
-
-<form name="contact" data-netlify="true" data-netlify-honeypot="bot" hidden><input name="bot"><input name="name"><input name="email"><textarea name="message"></textarea></form>
-
 <div id="ann" hidden></div>
 
 <header><div class="wrap bar">
@@ -207,15 +211,17 @@ if(S.heroTitle){let t=esc(S.heroTitle);if(S.heroMark)t=t.replace(esc(S.heroMark)
 $('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(S.legalName||S.name)+' · <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a> · Digital goods only. Payments processed by PayPal.';
 $('#aboutTxt').textContent=S.about||'';$('#contactTxt').innerHTML='Questions before or after buying? Email <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>. We reply '+esc(S.responseTime||'soon')+'.';
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-  if(!f.get('bot'))await record('contact',{name:f.get('name'),email:f.get('email'),message:f.get('message')});
+  if(!f.get('bot')){const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+    const ok=await record('contact',{name:f.get('name'),email:f.get('email'),message:f.get('message')});
+    if(!ok){btn.disabled=false;return toast('Could not send. Please email '+S.email)}}
   e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Message sent. If it is urgent, email '+esc(S.email)+'.</p>'};
 $('#faqList').innerHTML=S.faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="in">'+esc(a)+'</div></details>').join('');
 function renderChips(){
   $('#chips').innerHTML=['All',...S.categories].map(c=>'<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
   $('#chips').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderChips();renderGrid()});
 }
-function cardHtml(p){const o=pctOff(p);return `<article class="card"><a class="thumb" href="#/p/${p.id}" aria-label="${esc(p.title)}"><img src="${imgs(p)[0]}" alt="${esc(p.title)}" loading="lazy">${p.badge?'<span class="badge">'+esc(p.badge)+'</span>':''}${o?'<span class="off">-'+o+'%</span>':''}</a>
-  <div class="body"><span class="cat">${esc(p.category)}</span><h3><a href="#/p/${p.id}">${esc(p.title)}</a></h3>${rateLine(p)}<p>${esc(p.tagline)}</p>
+function cardHtml(p){const o=pctOff(p);return `<article class="card"><a class="thumb" href="#p-${p.id}" aria-label="${esc(p.title)}"><img src="${imgs(p)[0]}" alt="${esc(p.title)}" loading="lazy">${p.badge?'<span class="badge">'+esc(p.badge)+'</span>':''}${o?'<span class="off">-'+o+'%</span>':''}</a>
+  <div class="body"><span class="cat">${esc(p.category)}</span><h3><a href="#p-${p.id}">${esc(p.title)}</a></h3>${rateLine(p)}<p>${esc(p.tagline)}</p>
   <div class="row">${priceHtml(p)}<button class="btn sm" data-a="${p.id}">Add</button></div></div></article>`}
 function bindAdd(root){root.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>add(b.dataset.a))}
 function renderGrid(){
@@ -267,7 +273,9 @@ function showProduct(id){
   let rating=0;d.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{rating=+b.dataset.n;d.querySelectorAll('#pick button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rating))});
   $('#rf').onsubmit=async e=>{e.preventDefault();if(!rating)return toast('Please choose a star rating.');
     const f=new FormData(e.target);
-    await record('review',{product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
+    const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+    const ok=await record('review',{product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
+    if(!ok){btn.disabled=false;return toast('Could not submit your review. Please try again.')}
     e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Your review was received and will appear after approval.</p>'};
   document.title=p.title+' | '+S.name;
   const ld={'@context':'https://schema.org','@type':'Product',name:p.title,description:p.description,image:im.filter(u=>!u.startsWith('data:')),category:p.category,
@@ -277,11 +285,19 @@ function showProduct(id){
 }
 function route(){
   lbClose();
-  const m=location.hash.match(/^#\/p\/(.+)$/);
+  const m=location.hash.match(/^#(?:p-|\/p\/)(.+)$/);
   $('#home').hidden=!!m;$('#detail').hidden=!m;
   if(m){showProduct(decodeURIComponent(m[1]));window.scrollTo(0,0)}else document.title=S.name+' | Digital Products, Templates & Tools';
 }
 addEventListener('hashchange',route);
+/* Product links use "#p-<id>" (a valid CSS selector) because generic in-page-anchor
+   scripts call querySelector(href) and throw on "#/p/<id>". Old "#/p/" links still route. */
+addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest&&e.target.closest('a[href^="#p-"],a[href^="#/"]');if(!a)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const h=a.getAttribute('href');if(location.hash===h)route();else location.hash=h;
+},true);
 
 /* ---------- image lightbox + zoom ---------- */
 let lb,lbList=[],lbI=0;
@@ -345,12 +361,17 @@ function loadPayPal(cb){
   const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(S.paypalClientId)+'&currency='+S.currency;
   s.onload=()=>{sdkLoading=false;renderPay()};s.onerror=()=>{sdkLoading=false;toast('Could not load PayPal.')};document.head.appendChild(s);
 }
-const FORMS={order:'orders',review:'reviews',contact:'contact'};
+/* Saves orders/reviews/messages via /api/submit (Vercel function -> Google Sheet).
+   Falls back to posting straight to the Google Sheet if the API is unreachable (e.g. other static hosts). */
 async function record(type,data){
   const o={type,date:new Date().toISOString(),...data};
-  const {type:_t,...netlify}=o;
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':FORMS[type],...netlify})})}catch(e){}
-  if(S.orderWebhookUrl)try{await fetch(S.orderWebhookUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
+  try{
+    const r=await fetch('/api/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+    if(r.ok)return true;
+    if(r.status>=400&&r.status<500&&r.status!==404&&r.status!==405)return false;
+  }catch(e){}
+  if(!S.orderWebhookUrl)return false;
+  try{await fetch(S.orderWebhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)});return true}catch(e){return false}
 }
 function success(orderId,payerEmail){
   const bought=cart.map(byId);
@@ -373,6 +394,12 @@ $('#ann').innerHTML='<a class="track" href="'+esc(a.link||'#products')+'">'+it.r
 const box=document.createElement('div');box.className='hbg';
 L.forEach((u,i)=>{const d=document.createElement('div');d.style.backgroundImage='url("'+u+'")';if(!i)d.className='on';box.appendChild(d)});hr.prepend(box);
 if(L.length>1){let i=0;const el=box.children;setInterval(()=>{el[i].classList.remove('on');i=(i+1)%L.length;el[i].classList.add('on')},(S.heroInterval||5)*1000)}})();
+(function(){const n=String(S.whatsapp||'').replace(/\D/g,'');if(!n)return;
+const a=document.createElement('a');a.id='wa';a.target='_blank';a.rel='noopener noreferrer';
+a.href='https://wa.me/'+n+'?text='+encodeURIComponent(S.whatsappMessage||('Hi '+S.name+'!'));
+a.setAttribute('aria-label','Chat with us on WhatsApp');
+a.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></svg></span><span class="lbl">Chat with us</span>';
+document.body.appendChild(a)})();
 renderChips();renderGrid();renderCart();route();
 </script>
 </body>
