@@ -11,6 +11,8 @@ window.STORE = {
   siteUrl: "https://your-domain.com",       // your final domain (used for SEO tags)
   legalName: "Your Name or Company",         // shown on legal pages and footer
   responseTime: "within 24 hours",
+  whatsapp: "+966540816881",                 // floating chat button; the number itself is never shown on the page. Leave "" to hide
+  whatsappMessage: "Hi! I have a question about your templates.",
   about: "We build practical digital tools and templates for small businesses and creators. Every product is tested before release and comes with email support.",
   currency: "USD",
   symbol: "$",
