@@ -126,12 +126,6 @@ dialog{border:0;border-radius:22px;padding:0;width:min(520px,94vw);box-shadow:0 
 </style>
 </head>
 <body>
-<!-- Hidden forms so Netlify can detect them (customer data + reviews) -->
-<form name="orders" data-netlify="true" hidden><input name="orderId"><input name="name"><input name="email"><input name="payerEmail"><input name="items"><input name="total"><input name="date"></form>
-<form name="reviews" data-netlify="true" hidden><input name="product"><input name="name"><input name="rating"><input name="title"><textarea name="text"></textarea></form>
-
-<form name="contact" data-netlify="true" data-netlify-honeypot="bot" hidden><input name="bot"><input name="name"><input name="email"><textarea name="message"></textarea></form>
-
 <div id="ann" hidden></div>
 
 <header><div class="wrap bar">
@@ -207,7 +201,9 @@ if(S.heroTitle){let t=esc(S.heroTitle);if(S.heroMark)t=t.replace(esc(S.heroMark)
 $('#foot').innerHTML='© '+new Date().getFullYear()+' '+esc(S.legalName||S.name)+' · <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a> · Digital goods only. Payments processed by PayPal.';
 $('#aboutTxt').textContent=S.about||'';$('#contactTxt').innerHTML='Questions before or after buying? Email <a href="mailto:'+esc(S.email)+'">'+esc(S.email)+'</a>. We reply '+esc(S.responseTime||'soon')+'.';
 $('#cf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-  if(!f.get('bot'))await record('contact',{name:f.get('name'),email:f.get('email'),message:f.get('message')});
+  if(!f.get('bot')){const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+    const ok=await record('contact',{name:f.get('name'),email:f.get('email'),message:f.get('message')});
+    if(!ok){btn.disabled=false;return toast('Could not send. Please email '+S.email)}}
   e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Message sent. If it is urgent, email '+esc(S.email)+'.</p>'};
 $('#faqList').innerHTML=S.faq.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><div class="in">'+esc(a)+'</div></details>').join('');
 function renderChips(){
@@ -267,7 +263,9 @@ function showProduct(id){
   let rating=0;d.querySelectorAll('#pick button').forEach(b=>b.onclick=()=>{rating=+b.dataset.n;d.querySelectorAll('#pick button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rating))});
   $('#rf').onsubmit=async e=>{e.preventDefault();if(!rating)return toast('Please choose a star rating.');
     const f=new FormData(e.target);
-    await record('review',{product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
+    const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+    const ok=await record('review',{product:p.title,rating,name:f.get('name'),title:f.get('title'),text:f.get('text')});
+    if(!ok){btn.disabled=false;return toast('Could not submit your review. Please try again.')}
     e.target.innerHTML='<strong>Thank you!</strong><p class="sub">Your review was received and will appear after approval.</p>'};
   document.title=p.title+' | '+S.name;
   const ld={'@context':'https://schema.org','@type':'Product',name:p.title,description:p.description,image:im.filter(u=>!u.startsWith('data:')),category:p.category,
@@ -345,12 +343,17 @@ function loadPayPal(cb){
   const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(S.paypalClientId)+'&currency='+S.currency;
   s.onload=()=>{sdkLoading=false;renderPay()};s.onerror=()=>{sdkLoading=false;toast('Could not load PayPal.')};document.head.appendChild(s);
 }
-const FORMS={order:'orders',review:'reviews',contact:'contact'};
+/* Saves orders/reviews/messages via /api/submit (Vercel function -> Google Sheet).
+   Falls back to posting straight to the Google Sheet if the API is unreachable (e.g. other static hosts). */
 async function record(type,data){
   const o={type,date:new Date().toISOString(),...data};
-  const {type:_t,...netlify}=o;
-  try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':FORMS[type],...netlify})})}catch(e){}
-  if(S.orderWebhookUrl)try{await fetch(S.orderWebhookUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)})}catch(e){}
+  try{
+    const r=await fetch('/api/submit',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
+    if(r.ok)return true;
+    if(r.status>=400&&r.status<500&&r.status!==404&&r.status!==405)return false;
+  }catch(e){}
+  if(!S.orderWebhookUrl)return false;
+  try{await fetch(S.orderWebhookUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)});return true}catch(e){return false}
 }
 function success(orderId,payerEmail){
   const bought=cart.map(byId);

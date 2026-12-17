@@ -20,8 +20,8 @@ window.STORE = {
   payoneerCheckoutUrl: "",   // optional: a Payoneer payment-request/checkout link; button appears when set
 
   // --- Customer data (orders) ---
-  // On Netlify, every order is saved automatically in Netlify > Forms > "orders" (free: 100/month).
-  // Optional: also send each order to a Google Sheet via an Apps Script web-app URL (see README).
+  // Orders, reviews and contact messages are sent to /api/submit (Vercel function), which
+  // forwards them to this Google Sheet Apps Script web-app URL (see README). Required on Vercel.
   orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwDN2GwmMc3b0OlH5rAFBs12GuN5IakVbki1JvxIItx2-UAsn3I8i4t0uFyF_i03o98/exec",
   refundText: "Digital products can't be returned, but if a file is broken or not as described, email us within 7 days and we'll fix it or refund you.",
 
@@ -29,7 +29,7 @@ window.STORE = {
 
   // IMAGES: put files in the "images" folder next to index.html.
   // First image in each list = the thumbnail on product cards. Extra images = gallery.
-  // File names are case-sensitive on Netlify: keep them lowercase and match exactly.
+  // File names are case-sensitive on Vercel: keep them lowercase and match exactly.
   products: [
     {
       id: "finance-suite", title: "Small Business Finance Suite", category: "Templates",

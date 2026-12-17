@@ -6,7 +6,9 @@ Static site (no build step). Edit `config.js`, push to GitHub, it deploys.
 - `index.html` store, product pages, cart, checkout (all logic)
 - `config.js` **the only file you normally edit**: name, email, products, images, reviews, PayPal ID
 - `privacy.html`, `terms.html`, `refund.html` trust/legal pages (fill from config.js)
-- `404.html`, `robots.txt`, `sitemap.xml`, `_headers`, `.nojekyll`, `.gitignore`
+- `api/submit.mjs` Vercel serverless function: receives orders, reviews and contact messages and forwards them to your Google Sheet
+- `vercel.json` security headers + function settings
+- `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll`, `.gitignore`
 
 ## 1. Put it on GitHub (no command line needed)
 1. github.com > **New repository** (name e.g. `my-store`).
@@ -18,11 +20,10 @@ Static site (no build step). Edit `config.js`, push to GitHub, it deploys.
 ## 2. Choose where it goes live
 | Host | Forms (orders/reviews/contact) | Private repo | Notes |
 |---|---|---|---|
-| **Netlify from GitHub (recommended)** | Works | Free | Add new site > Import from Git, build command empty, publish dir `/` |
-| Cloudflare Pages | Not supported | Free | Use `orderWebhookUrl` (Google Sheet) for orders |
-| GitHub Pages | Not supported | Paid plan only | Settings > Pages > Deploy from `main` |
+| **Vercel from GitHub (recommended)** | Works via `/api/submit` -> Google Sheet | Free | Add New > Project > Import repo, Framework "Other", no build command |
+| Cloudflare Pages / GitHub Pages | Browser posts directly to the Google Sheet (fallback) | Free / Paid | No serverless function; less reliable (ad-blockers) |
 
-Netlify Forms only work when hosted on Netlify. On other hosts use the Google Sheet webhook (see below) and the mailto links.
+All submissions are stored in your Google Sheet, so `orderWebhookUrl` in config.js must be set (or set the `ORDER_WEBHOOK_URL` environment variable in Vercel, which takes priority).
 
 ## 3. Before going live (checklist)
 - [ ] Replace name, email, `siteUrl`, `legalName`, `about` in config.js
@@ -41,16 +42,26 @@ Netlify Forms only work when hosted on Netlify. On other hosts use the Google Sh
 - Upgrade when sales grow: a serverless function that checks the PayPal payment and returns an expiring download link.
 
 ## 5. Customer data & reviews
-- Netlify: orders appear in Site > Forms > `orders`, reviews in `reviews`, messages in `contact`. Free plan: 100 submissions/month.
-- Google Sheet log (works on any host): Sheet > Extensions > Apps Script, paste:
+- Every order, review and contact message is POSTed to `/api/submit`, validated, then forwarded to your Google Sheet as JSON with a `type` field (`order`, `review` or `contact`).
+- Google Sheet setup: Sheet > Extensions > Apps Script, paste (writes each type to its own tab):
 ```js
 function doPost(e){
   const o=JSON.parse(e.postData.contents);
-  SpreadsheetApp.getActiveSheet().appendRow([o.date,o.orderId,o.name,o.email,o.payerEmail,o.items,o.total]);
+  const cols={
+    order:  ['date','orderId','name','email','payerEmail','items','total'],
+    review: ['date','product','rating','name','title','text'],
+    contact:['date','name','email','message']
+  }[o.type]||['date','orderId','name','email','payerEmail','items','total'];
+  const name={order:'Orders',review:'Reviews',contact:'Contact'}[o.type]||'Orders';
+  const ss=SpreadsheetApp.getActiveSpreadsheet();
+  const sh=ss.getSheetByName(name)||ss.insertSheet(name);
+  if(sh.getLastRow()===0)sh.appendRow(cols);
+  sh.appendRow(cols.map(c=>o[c]??''));
   return ContentService.createTextOutput('ok');
 }
 ```
-Deploy > Web app > Execute as Me, access Anyone. Put the URL in `orderWebhookUrl`.
+Deploy > Manage deployments > edit > New version (keeps the same URL), Execute as Me, access Anyone. Put the URL in `orderWebhookUrl`.
+- The older one-tab script (`appendRow([o.date,o.orderId,...])`) still works, but reviews/messages would only save their date and name.
 - Customer-submitted reviews are not shown automatically. Copy approved ones into `reviews` in config.js.
 
 ## 6. Building trust (do these, they matter more than design)
