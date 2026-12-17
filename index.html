@@ -280,6 +280,14 @@ function route(){
   if(m){showProduct(decodeURIComponent(m[1]));window.scrollTo(0,0)}else document.title=S.name+' | Digital Products, Templates & Tools';
 }
 addEventListener('hashchange',route);
+/* Route-style hashes like "#/p/id" aren't valid CSS selectors, so handle them here
+   before any generic in-page-anchor scroll script tries querySelector() on them. */
+addEventListener('click',e=>{
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest&&e.target.closest('a[href^="#/"]');if(!a)return;
+  e.preventDefault();e.stopImmediatePropagation();
+  const h=a.getAttribute('href');if(location.hash===h)route();else location.hash=h;
+},true);
 
 /* ---------- image lightbox + zoom ---------- */
 let lb,lbList=[],lbI=0;
